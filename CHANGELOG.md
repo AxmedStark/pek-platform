@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.4] - 2026-12-27
+### Changed
+- **PekComics in the README:** The README names PekComics as the second app that uses this code.
+
 ## [1.0.3] - 2026-12-27
 ### Added
 - **File Errors:** `DataError` knows what can be wrong with a file of the user: gone, damaged, locked with a password, empty, too large or not supported. Each one has its own message.
