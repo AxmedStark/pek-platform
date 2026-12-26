@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.5] - 2026-12-27
+### Added
+- **Coil without Compose:** The list of libraries has `coil` next to `coil-compose`, in the same version. A module that only loads pictures no longer has to take the screen code with it.
+
 ## [1.0.4] - 2026-12-27
 ### Changed
 - **PekComics in the README:** The README names PekComics as the second app that uses this code.
