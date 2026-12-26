@@ -1,0 +1,50 @@
+version: 2
+
+# Weekly, in few pull requests: small updates arrive grouped, every major update
+# comes alone so it can be reviewed or closed on its own.
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    # Skip releases younger than a week, they are the ones that get pulled back.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: deps
+    groups:
+      # These have to match each other, so they move together, majors included.
+      build-tools:
+        patterns:
+          - org.jetbrains.kotlin*
+          - com.google.devtools.ksp*
+          - com.android.*
+          - com.google.dagger*
+      # Navigation pulls in a newer Compose, so check the screens for all of them.
+      compose:
+        patterns:
+          - androidx.compose*
+          - androidx.navigation*
+          - androidx.hilt*
+      libraries:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    # "/" only covers the workflows, not the shared actions.
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: deps
+    groups:
+      actions:
+        patterns:
+          - "*"

@@ -1,0 +1,109 @@
+# pek-platform
+
+The code that all Pek Android apps share: the build setup, the design, the
+internet code and the checks. [PekSeries](https://github.com/AxmedStark/PekSeries-Android-App)
+uses it. Nothing in here may know what a single app is about.
+
+| Folder | What it holds |
+|---|---|
+| `modules/common` | `PekResult`, `DataError` and the online check. Plain Kotlin |
+| `modules/network` | The HTTP client with cache, time limit and retry, and the translation of exceptions into `DataError` |
+| `modules/ui` | The theme, buttons, cards, loading and error views, and more, with picture tests |
+| `modules/testing` | The test libraries and small test tools |
+| `build-logic` | The Gradle plugins `pek.*`, which hold everything the module build files have in common |
+| `gradle/libs.versions.toml` | The one list of library versions |
+| `config`, `.github/actions` | The detekt rules, and the steps that prepare a check on GitHub |
+
+In an app the modules are called `:platform:common`, `:platform:network` and so on.
+
+## Use it in an app
+
+The app links to one commit of this repo, as a git submodule in the folder
+`pek-platform`, and builds the code together with its own.
+
+```bash
+git submodule add https://github.com/AxmedStark/pek-platform.git pek-platform
+```
+
+In the app's `settings.gradle.kts`:
+
+```kotlin
+pluginManagement {
+    includeBuild("pek-platform/build-logic")
+    // repositories as in the settings.gradle.kts of this repo
+}
+
+dependencyResolutionManagement {
+    // repositories as in the settings.gradle.kts of this repo
+    versionCatalogs {
+        create("libs") {
+            from(files("pek-platform/gradle/libs.versions.toml"))
+        }
+    }
+}
+
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
+apply(from = "pek-platform/modules.settings.gradle.kts")
+```
+
+The app's root `build.gradle.kts` applies `alias(libs.plugins.pek.checks)`, and
+its `gradle.properties` says with `pek.minimumCoverage` how many percent of the
+lines its tests must cover. Take the other settings from the `gradle.properties`
+of this repo, and copy its `.editorconfig`. Two more files are optional: known
+detekt findings in `config/detekt/baseline.xml`, and classes that never change in
+`config/compose/stability.conf`.
+
+On GitHub, check the app out with `submodules: true`, then use
+`./pek-platform/.github/actions/setup-build`. It expects a placeholder Firebase
+config at `.github/ci/firebase-placeholder.json`.
+
+After cloning an app for the first time, and after pulling a newer link:
+
+```bash
+git submodule update --init
+```
+
+## Change something
+
+1. Change it here, in a pull request. `main` is protected and needs green checks.
+2. Within a week every app gets a pull request from Dependabot that moves its link to the new commit. The app's own checks show if anything breaks.
+
+To have it in an app sooner, run this there and open the pull request yourself:
+
+```bash
+git submodule update --remote pek-platform
+```
+
+An app stays on its commit until its own pull request is merged, so a change here
+never breaks an app by itself.
+
+| Change here | In each app |
+|---|---|
+| A fix, or something new | Only the pull request with the new link |
+| Something renamed or removed | The new link plus the matching code change |
+| A library update | Only the pull request with the new link |
+
+Branches are called `fix/`, `feature/` or `chore/` plus the topic. Commits and pull
+requests are titled `[x.y.z] what changes`, and every one adds an entry to
+[CHANGELOG.md](CHANGELOG.md).
+
+## Commands
+
+They need JDK 17 and the Android SDK, but no app and no keys.
+
+```bash
+./gradlew assemble lint test                  # build and test everything
+./gradlew spotlessCheck detekt                # code format and code checks
+./gradlew spotlessApply                       # format the code, rules in .editorconfig
+./gradlew :koverLogCoverage                   # test coverage
+./gradlew :platform:ui:recordRoborazziDebug   # save new pictures of the shared parts
+```
+
+The tests of `modules/ui` draw the shared parts and compare them with the pictures
+in `src/test/pictures`. If one fails, the old and new look are side by side in
+`modules/ui/build/outputs/roborazzi`.
+
+## License
+
+[Apache License 2.0](LICENSE)

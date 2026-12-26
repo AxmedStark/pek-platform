@@ -11,7 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 
-/** A show's poster, grey until the image is there. [modifier] gives the size, the image is cut to fill it. */
+/** A poster, grey until the image is there. [modifier] gives the size, the image is cut to fill it. */
 @Composable
 fun Poster(url: String?, modifier: Modifier = Modifier) {
     AsyncImage(

@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to `pek-platform` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
+the first number changes when an app has to change its code.
+
+## [1.0.0] - 2026-12-27
+### Added
+- **Own Repository:** The shared code of the Pek apps moves out of the PekSeries repository, with its history. The commits before this one carry the version numbers of PekSeries.
+- **Works Alone:** The repo builds, tests and checks itself without an app, on GitHub too.
+
+### Changed
+- **Modules in One Folder:** The shared modules move to `modules`. Their names, such as `:platform:ui`, stay the same.
+- **Optional List:** An app without `config/compose/stability.conf`, the list of classes that never change, no longer gets a warning about it.
+
+### Fixed
+- **Permissions Included:** `:platform:network` declares the permissions for the internet and the online check itself. An app that forgot them would have crashed.

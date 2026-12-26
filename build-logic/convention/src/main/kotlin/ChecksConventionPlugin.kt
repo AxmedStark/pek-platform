@@ -49,7 +49,8 @@ class ChecksConventionPlugin : Plugin<Project> {
         extensions.configure<DetektExtension> {
             buildUponDefaultConfig = true
             parallel = true
-            config.setFrom(file("pek-platform/config/detekt.yml"))
+            // In this repo, so next to its modules. An app and this repo alone both find it.
+            config.setFrom(project(":platform").projectDir.resolveSibling("config/detekt.yml"))
             // Findings from before an app added detekt. Shrink it, do not add to it.
             baseline = file("config/detekt/baseline.xml").takeIf { it.exists() }
             source.setFrom(
@@ -62,7 +63,7 @@ class ChecksConventionPlugin : Plugin<Project> {
         }
     }
 
-    /** One report for the whole app. Every module measures its own tests, see Coverage.kt. */
+    /** One report for the whole repo. Every module measures its own tests, see Coverage.kt. */
     private fun Project.configureCoverageReport() {
         val minimum = providers.gradleProperty(PekBuildConfig.MINIMUM_COVERAGE_PROPERTY).map(String::toInt)
 

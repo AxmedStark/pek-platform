@@ -5,6 +5,7 @@ include(":platform:network")
 include(":platform:testing")
 include(":platform:ui")
 
-val platformDir = rootDir.resolve("pek-platform")
-project(":platform").projectDir = platformDir
-project(":platform").children.forEach { it.projectDir = platformDir.resolve(it.name) }
+// Next to this file, wherever that is: a folder inside an app, or this repo alone.
+val modulesDir = buildscript.sourceFile!!.resolveSibling("modules")
+project(":platform").projectDir = modulesDir
+project(":platform").children.forEach { it.projectDir = modulesDir.resolve(it.name) }

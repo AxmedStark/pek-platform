@@ -18,9 +18,9 @@ internal fun Project.configureAndroidCompose(extension: CommonExtension) {
     extensions.configure<ComposeCompilerGradlePluginExtension> {
         // Pure Kotlin modules are compiled without Compose, so it cannot see for
         // itself that their classes never change, and redraws more than needed.
-        stabilityConfigurationFiles.add(
-            rootProject.layout.projectDirectory.file("config/compose/stability.conf"),
-        )
+        // An app that has such classes lists them in this file.
+        val neverChanging = rootProject.layout.projectDirectory.file("config/compose/stability.conf")
+        if (neverChanging.asFile.exists()) stabilityConfigurationFiles.add(neverChanging)
         if (providers.gradleProperty("pek.composeReports").isPresent) {
             reportsDestination.set(layout.buildDirectory.dir("compose-reports"))
         }

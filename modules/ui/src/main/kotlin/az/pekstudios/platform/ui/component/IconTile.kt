@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-/** The picture at the start of a [PekCard] that is not about a show. The text next to it says what it means. */
+/** The picture at the start of a [PekCard] that has no [Poster]. The text next to it says what it means. */
 @Composable
 fun IconTile(icon: ImageVector, modifier: Modifier = Modifier) {
     Box(

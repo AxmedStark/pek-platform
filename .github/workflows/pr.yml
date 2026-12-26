@@ -1,0 +1,63 @@
+name: PR
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push to a pull request cancels its previous run. A run on main has to
+  # finish: it saves the build results that the next pull requests reuse.
+  group: pr-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# main is protected by the names of both jobs.
+jobs:
+  detekt:
+    name: detekt
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
+
+      - name: Code format and detekt
+        run: ./gradlew --continue spotlessCheck detekt
+
+  build:
+    name: Build, test and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
+
+      # The coverage check fails under the minimum set in gradle.properties.
+      - name: Build, test and lint
+        run: ./gradlew --continue assemble lint test :koverVerifyCoverage
+
+      - name: Show the coverage on the run's summary page
+        run: ./gradlew -q :koverLogCoverage | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: reports
+          if-no-files-found: ignore
+          path: |
+            **/build/reports/
+            **/build/test-results/
+            **/build/outputs/roborazzi/
+          retention-days: 7
