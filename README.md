@@ -1,7 +1,7 @@
 # pek-platform
 
 The code that all Pek Android apps share: the build setup, the design, the
-internet code and the checks. [PekSeries](https://github.com/AxmedStark/PekSeries-Android-App)
+internet code and the checks. [PekSeries](https://github.com/AxmedStark/PekSeries)
 uses it. Nothing in here may know what a single app is about.
 
 | Folder | What it holds |
