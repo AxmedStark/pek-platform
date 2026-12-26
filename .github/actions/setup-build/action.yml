@@ -1,5 +1,5 @@
 name: Set up the build
-description: JDK 17, Gradle with the build results saved by main, and an app's placeholder Firebase config
+description: JDK 17, Gradle with the build results saved by main, and an app's placeholder Firebase config if it has one
 
 runs:
   using: composite
@@ -16,7 +16,7 @@ runs:
       with:
         cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-    # Every app keeps its own placeholder at this path. This repo alone has no app.
+    # An app with Firebase keeps its own placeholder at this path.
     - name: Use the placeholder Firebase config
       shell: bash
-      run: if [ -d app ]; then cp .github/ci/firebase-placeholder.json app/google-services.json; fi
+      run: if [ -f .github/ci/firebase-placeholder.json ]; then cp .github/ci/firebase-placeholder.json app/google-services.json; fi
