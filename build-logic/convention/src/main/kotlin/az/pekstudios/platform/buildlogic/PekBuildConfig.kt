@@ -18,6 +18,9 @@ object PekBuildConfig {
     /** The release-like build type that `:benchmark` measures. */
     const val BENCHMARK_BUILD_TYPE = "benchmark"
 
+    /** Gradle property every app sets: the build fails when its tests cover fewer percent of the lines. */
+    const val MINIMUM_COVERAGE_PROPERTY = "pek.minimumCoverage"
+
     /** Opt-in gradle property: builds [BENCHMARK_BUILD_TYPE] without R8, to record a baseline profile. */
     const val KEEP_NAMES_PROPERTY = "pek.keepNames"
 

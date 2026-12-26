@@ -73,6 +73,7 @@ fun Throwable.toDataError(): DataError = when (this) {
  * CancellationException is deliberately rethrown: swallowing it breaks
  * structured concurrency, so a cancelled screen would keep its coroutines alive.
  */
+@Suppress("TooGenericExceptionCaught") // Turning every failure into a DataError is its whole job.
 suspend inline fun <T> runCatchingData(tag: String, crossinline block: suspend () -> T): PekResult<T> = try {
     PekResult.Success(block())
 } catch (cancellation: CancellationException) {

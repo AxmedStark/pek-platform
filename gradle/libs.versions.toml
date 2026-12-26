@@ -57,8 +57,10 @@ turbine = "1.2.1"
 # --- Gradle plugins consumed as artifacts by build-logic convention plugins ---
 android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 compose-gradlePlugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+detekt-gradlePlugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kover-gradlePlugin = { module = "org.jetbrains.kotlinx:kover-gradle-plugin", version.ref = "kover" }
+spotless-gradlePlugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
 ksp-gradlePlugin = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
 
 # --- AndroidX core ---
@@ -169,4 +171,5 @@ pek-android-feature = { id = "pek.android.feature" }
 pek-android-hilt = { id = "pek.android.hilt" }
 pek-android-room = { id = "pek.android.room" }
 pek-android-firebase = { id = "pek.android.firebase" }
+pek-checks = { id = "pek.checks" }
 pek-jvm-library = { id = "pek.jvm.library" }

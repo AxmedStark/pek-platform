@@ -5,7 +5,7 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 
 /** The report variant every module adds one of its builds to. The root project merges them. */
-private const val COVERAGE_VARIANT = "coverage"
+internal const val COVERAGE_VARIANT = "coverage"
 
 /**
  * Measures test coverage of one build variant only. The unit tests are the same

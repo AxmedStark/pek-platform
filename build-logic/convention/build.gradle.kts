@@ -11,9 +11,11 @@ kotlin {
 dependencies {
     compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.compose.gradlePlugin)
+    compileOnly(libs.detekt.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.kover.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
+    compileOnly(libs.spotless.gradlePlugin)
 }
 
 tasks.named<Jar>("jar") {
@@ -53,6 +55,10 @@ gradlePlugin {
         register("androidRoom") {
             id = "pek.android.room"
             implementationClass = "AndroidRoomConventionPlugin"
+        }
+        register("checks") {
+            id = "pek.checks"
+            implementationClass = "ChecksConventionPlugin"
         }
         register("jvmLibrary") {
             id = "pek.jvm.library"

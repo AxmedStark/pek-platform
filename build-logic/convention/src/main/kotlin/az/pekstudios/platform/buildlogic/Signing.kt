@@ -2,6 +2,7 @@ package az.pekstudios.platform.buildlogic
 
 import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.Project
+import java.io.File
 
 const val RELEASE_SIGNING_CONFIG = "release"
 
@@ -29,22 +30,7 @@ internal fun Project.configureReleaseSigning(extension: ApplicationExtension): B
     val secrets = readSecrets()
     val keys = SigningKeys(rootProject.name)
 
-    val keystorePath = secrets[keys.storeFile]
-    if (keystorePath.isEmpty()) {
-        logger.info("${rootProject.name}: no release keystore configured; release builds will be unsigned.")
-        return false
-    }
-
-    val keystore = file(keystorePath).takeIf { it.exists() }
-        ?: rootProject.file(keystorePath).takeIf { it.exists() }
-
-    if (keystore == null) {
-        logger.warn(
-            "${rootProject.name}: ${keys.storeFile} points at '$keystorePath' but no such file exists. " +
-                "Release builds will be unsigned.",
-        )
-        return false
-    }
+    val keystore = findKeystore(secrets[keys.storeFile], keys) ?: return false
 
     extension.signingConfigs.create(RELEASE_SIGNING_CONFIG) {
         storeFile = keystore
@@ -53,4 +39,20 @@ internal fun Project.configureReleaseSigning(extension: ApplicationExtension): B
         keyPassword = secrets.require(keys.keyPassword)
     }
     return true
+}
+
+private fun Project.findKeystore(path: String, keys: SigningKeys): File? {
+    if (path.isEmpty()) {
+        logger.info("${rootProject.name}: no release keystore configured; release builds will be unsigned.")
+        return null
+    }
+
+    val keystore = listOf(file(path), rootProject.file(path)).firstOrNull { it.exists() }
+    if (keystore == null) {
+        logger.warn(
+            "${rootProject.name}: ${keys.storeFile} points at '$path' but no such file exists. " +
+                "Release builds will be unsigned.",
+        )
+    }
+    return keystore
 }
