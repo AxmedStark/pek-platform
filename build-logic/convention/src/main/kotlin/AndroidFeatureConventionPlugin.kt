@@ -7,7 +7,7 @@ import org.gradle.kotlin.dsl.project
 
 /**
  * The shape every `:feature:*` module has in common: an Android library with
- * Compose, Hilt, the core UI/model modules, and the lifecycle plumbing a screen
+ * Compose, Hilt, the shared design, and the lifecycle plumbing a screen
  * needs. Feature modules should not need to restate any of this.
  */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
@@ -17,7 +17,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
         pluginManager.apply("pek.android.hilt")
 
         dependencies {
-            add("implementation", project(":core:ui"))
+            add("implementation", project(":platform:ui"))
 
             add("implementation", libs.library("androidx-lifecycle-runtime-compose"))
             add("implementation", libs.library("androidx-lifecycle-viewmodel-compose"))
@@ -25,9 +25,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             add("implementation", libs.library("androidx-compose-material-icons-extended"))
             add("implementation", libs.library("kotlinx-coroutines-android"))
 
-            // Brings junit, truth, turbine, mockk, coroutines-test and the
-            // shared fakes transitively, so a feature declares nothing extra.
-            add("testImplementation", project(":core:testing"))
+            // Brings junit, truth, turbine, mockk and coroutines-test.
+            add("testImplementation", project(":platform:testing"))
             // For tests that draw a screen without a phone.
             add("testImplementation", libs.library("androidx-compose-ui-test-junit4"))
             add("testImplementation", libs.library("robolectric"))

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- An app says it in its own words by declaring a text with the same name. -->
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+    <string name="update_failed">Couldn\'t update</string>
+    <string name="no_internet">No internet</string>
+    <string name="notifications_off">Notifications are off</string>
+    <string name="notifications_off_about">You won\'t hear about anything new. Tap to turn them on.</string>
+    <string name="battery_restricted">Battery use is restricted</string>
+    <string name="battery_restricted_about">Notifications may come late or not at all. Tap, open Battery and allow background use.</string>
+    <string name="error_network">No internet connection. Check your network and try again.</string>
+    <string name="error_rate_limited">Too many requests right now. Give it a moment and retry.</string>
+    <string name="error_not_found">We couldn\'t find that.</string>
+    <string name="error_sign_in_again">Please sign in again to continue.</string>
+    <string name="error_server">The service is having trouble. Try again shortly.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="error_account_not_confirmed">Google could not confirm this account. Please try again.</string>
+    <string name="error_account_disabled">This account has been disabled.</string>
+    <string name="error_different_account">This is not the account you are signed in with.</string>
+    <string name="error_too_many_attempts">Too many attempts. Try again in a few minutes.</string>
+    <string name="error_google_unavailable">Google sign-in is not available. Update Google Play services and try again.</string>
+</resources>

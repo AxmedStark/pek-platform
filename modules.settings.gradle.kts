@@ -3,6 +3,7 @@
 include(":platform:common")
 include(":platform:network")
 include(":platform:testing")
+include(":platform:ui")
 
 val platformDir = rootDir.resolve("pek-platform")
 project(":platform").projectDir = platformDir
