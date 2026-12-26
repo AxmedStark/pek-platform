@@ -1,6 +1,7 @@
 // The shared modules. Every app applies this file in its settings.gradle.kts, so
 // a new shared module is added here once.
 include(":platform:common")
+include(":platform:network")
 include(":platform:testing")
 
 val platformDir = rootDir.resolve("pek-platform")
