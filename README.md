@@ -55,8 +55,8 @@ detekt findings in `config/detekt/baseline.xml`, and classes that never change i
 `config/compose/stability.conf`.
 
 On GitHub, check the app out with `submodules: true`, then use
-`./pek-platform/.github/actions/setup-build`. It expects a placeholder Firebase
-config at `.github/ci/firebase-placeholder.json`.
+`./pek-platform/.github/actions/setup-build`. An app with Firebase also keeps a
+placeholder config at `.github/ci/firebase-placeholder.json`.
 
 After cloning an app for the first time, and after pulling a newer link:
 
