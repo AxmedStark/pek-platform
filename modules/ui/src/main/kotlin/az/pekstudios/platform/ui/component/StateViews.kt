@@ -35,6 +35,12 @@ internal val DataError.messageId: Int
         DataError.Auth.RequiresRecentLogin -> R.string.error_sign_in_again
         DataError.Auth.TooManyAttempts -> R.string.error_too_many_attempts
         DataError.Auth.GoogleUnavailable -> R.string.error_google_unavailable
+        DataError.File.Unavailable -> R.string.error_file_unavailable
+        DataError.File.Damaged -> R.string.error_file_damaged
+        DataError.File.Protected -> R.string.error_file_protected
+        DataError.File.Empty -> R.string.error_file_empty
+        DataError.File.TooLarge -> R.string.error_file_too_large
+        DataError.File.Unsupported -> R.string.error_file_unsupported
     }
 
 @Composable

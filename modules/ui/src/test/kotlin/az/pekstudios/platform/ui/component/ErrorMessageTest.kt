@@ -3,6 +3,7 @@ package az.pekstudios.platform.ui.component
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import az.pekstudios.platform.common.DataError
+import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,6 +28,25 @@ class ErrorMessageTest {
         ).forEach { error ->
             val message = context.getString(error.messageId)
             assertWithMessage("$error").that(message).doesNotContainMatch("(?i)email|password")
+        }
+    }
+
+    /** "Try again" is wrong here: the file stays the same. */
+    @Test
+    fun `every file error says what is wrong and does not ask to try again`() {
+        val messages = listOf(
+            DataError.File.Unavailable,
+            DataError.File.Damaged,
+            DataError.File.Protected,
+            DataError.File.Empty,
+            DataError.File.TooLarge,
+            DataError.File.Unsupported,
+        ).map { error -> context.getString(error.messageId) }
+
+        assertThat(messages).containsNoDuplicates()
+        messages.forEach { message ->
+            assertThat(message).contains("file")
+            assertThat(message).doesNotContainMatch("(?i)try again")
         }
     }
 }

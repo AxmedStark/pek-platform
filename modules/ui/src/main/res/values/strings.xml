@@ -20,4 +20,10 @@
     <string name="error_different_account">This is not the account you are signed in with.</string>
     <string name="error_too_many_attempts">Too many attempts. Try again in a few minutes.</string>
     <string name="error_google_unavailable">Google sign-in is not available. Update Google Play services and try again.</string>
+    <string name="error_file_unavailable">This file can\'t be found. It may have been moved or deleted.</string>
+    <string name="error_file_damaged">This file is damaged and can\'t be opened.</string>
+    <string name="error_file_protected">This file is locked with a password and can\'t be opened.</string>
+    <string name="error_file_empty">There is nothing to show in this file.</string>
+    <string name="error_file_too_large">This file is too large to open safely.</string>
+    <string name="error_file_unsupported">This kind of file is not supported.</string>
 </resources>
