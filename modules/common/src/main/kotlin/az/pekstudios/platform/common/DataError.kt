@@ -48,4 +48,26 @@ sealed interface DataError {
         /** The phone cannot offer Google accounts, for example without Google Play services. */
         data object GoogleUnavailable : Auth
     }
+
+    /** A file of the user cannot be shown. Trying again gives the same result. */
+    sealed interface File : DataError {
+
+        /** Moved, deleted, or the permission to read it has ended. */
+        data object Unavailable : File
+
+        /** The content is broken, for example because the download stopped halfway. */
+        data object Damaged : File
+
+        /** It opens only with a password. */
+        data object Protected : File
+
+        /** The file is fine, but has nothing in it that can be shown. */
+        data object Empty : File
+
+        /** Over a limit that protects the memory of the phone. */
+        data object TooLarge : File
+
+        /** A kind of file that cannot be opened here. */
+        data object Unsupported : File
+    }
 }
