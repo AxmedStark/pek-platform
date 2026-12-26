@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.1] - 2026-12-27
+### Changed
+- **New Name of PekSeries:** The README links to the PekSeries repository under its new, shorter name.
+
 ## [1.0.0] - 2026-12-27
 ### Added
 - **Own Repository:** The shared code of the Pek apps moves out of the PekSeries repository, with its history. The commits before this one carry the version numbers of PekSeries.
