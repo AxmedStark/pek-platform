@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.7] - 2026-12-27
+### Changed
+- **Android 37.2:** The apps are built with the Android SDK 37.2 instead of 37.1. The library for CBR files asks for it. Which phones can install the apps, and how Android treats them, stays the same.
+
 ## [1.0.6] - 2026-12-27
 ### Added
 - **CBR Files:** The list of libraries has `libarchive`, which reads RAR files. PekComics needs it for comics in the CBR format.
