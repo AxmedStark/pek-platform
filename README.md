@@ -9,6 +9,7 @@ may know what a single app is about.
 |---|---|
 | `modules/common` | `PekResult`, `DataError` and the online check. Plain Kotlin |
 | `modules/network` | The HTTP client with cache, time limit and retry, and the translation of exceptions into `DataError` |
+| `modules/devtools` | Chucker and the log of every request. Only for a build for development |
 | `modules/ui` | The theme, buttons, cards, loading and error views, and more, with picture tests |
 | `modules/testing` | The test libraries and small test tools |
 | `build-logic` | The Gradle plugins `pek.*`, which hold everything the module build files have in common |
@@ -54,6 +55,13 @@ lines its tests must cover. Take the other settings from the `gradle.properties`
 of this repo, and copy its `.editorconfig`. Two more files are optional: known
 detekt findings in `config/detekt/baseline.xml`, and classes that never change in
 `config/compose/stability.conf`.
+
+Chucker and the request log come with one line in the app module. Only that build
+gets them, and it needs nothing else:
+
+```kotlin
+"devDebugImplementation"(projects.platform.devtools)
+```
 
 On GitHub, check the app out with `submodules: true`, then use
 `./pek-platform/.github/actions/setup-build`. An app with Firebase also keeps a

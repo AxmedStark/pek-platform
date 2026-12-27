@@ -6,11 +6,6 @@ plugins {
 
 android {
     namespace = "az.pekstudios.platform.network"
-
-    buildFeatures {
-        // Requests are logged in debug builds only.
-        buildConfig = true
-    }
 }
 
 dependencies {
@@ -22,12 +17,6 @@ dependencies {
 
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
-    implementation(libs.okhttp.logging.interceptor)
-
-    // Chucker is referenced unconditionally from HttpClientModule, so the release
-    // variant needs the no-op artifact that keeps the same API surface.
-    debugImplementation(libs.chucker.debug)
-    releaseImplementation(libs.chucker.release)
 
     testImplementation(projects.platform.testing)
     testImplementation(libs.okhttp.mockwebserver)

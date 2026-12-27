@@ -6,7 +6,7 @@ import org.gradle.api.Project
 const val FLAVOR_DIMENSION = "environment"
 
 enum class PekFlavor(val flavorName: String, val applicationIdSuffix: String?, val versionNameSuffix: String?) {
-    /** Local and internal-distribution builds. Verbose logging, Chucker on. */
+    /** For development and testers. Its debug build may contain `:platform:devtools`. */
     Dev(flavorName = "dev", applicationIdSuffix = ".debug", versionNameSuffix = "-DEV"),
 
     /** What ships to Google Play. */

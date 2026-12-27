@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.8] - 2026-12-27
+### Changed
+- **Test Tools in Their Own Module:** Chucker and the log of all requests move from `:platform:network` to the new `:platform:devtools`. Before, every debug build had them, also `prodDebug`. Now an app chooses the builds that get them.
+
 ## [1.0.7] - 2026-12-27
 ### Changed
 - **Android 37.2:** The apps are built with the Android SDK 37.2 instead of 37.1. The library for CBR files asks for it. Which phones can install the apps, and how Android treats them, stays the same.
