@@ -132,8 +132,7 @@ coil = { module = "io.coil-kt:coil", version.ref = "coil" }
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 libarchive = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchive" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
-chucker-debug = { module = "com.github.chuckerteam.chucker:library", version.ref = "chucker" }
-chucker-release = { module = "com.github.chuckerteam.chucker:library-no-op", version.ref = "chucker" }
+chucker = { module = "com.github.chuckerteam.chucker:library", version.ref = "chucker" }
 
 # --- Testing ---
 junit = { group = "junit", name = "junit", version.ref = "junit" }

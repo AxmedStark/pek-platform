@@ -1,33 +1,34 @@
 package az.pekstudios.platform.network
 
 import android.content.Context
-import com.chuckerteam.chucker.api.ChuckerInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.Multibinds
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object HttpClientModule {
+interface HttpClientModule {
 
-    @Provides
-    @Singleton
-    fun provideOkHttpClient(@ApplicationContext context: Context): OkHttpClient {
-        val builder = httpClientBuilder(context.cacheDir)
+    /** Empty in a build without `:platform:devtools`. */
+    @Multibinds
+    @DevTools
+    fun devTools(): Set<Interceptor>
 
-        if (BuildConfig.DEBUG) {
-            val loggingInterceptor = HttpLoggingInterceptor().apply {
-                level = HttpLoggingInterceptor.Level.BODY
-            }
-            builder.addInterceptor(loggingInterceptor)
-            builder.addInterceptor(ChuckerInterceptor(context))
-        }
+    companion object {
 
-        return builder.build()
+        @Provides
+        @Singleton
+        fun provideOkHttpClient(
+            @ApplicationContext context: Context,
+            @DevTools devTools: Set<@JvmSuppressWildcards Interceptor>,
+        ): OkHttpClient = httpClientBuilder(context.cacheDir)
+            .apply { devTools.forEach(::addInterceptor) }
+            .build()
     }
 }
