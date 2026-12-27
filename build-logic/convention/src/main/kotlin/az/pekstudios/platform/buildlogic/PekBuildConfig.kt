@@ -5,7 +5,7 @@ import org.gradle.api.JavaVersion
 /** Values that are the same in every module of every Pek app. */
 object PekBuildConfig {
     const val COMPILE_SDK = 37
-    const val COMPILE_SDK_MINOR = 1
+    const val COMPILE_SDK_MINOR = 2
     const val MIN_SDK = 26
     const val TARGET_SDK = 36
 
