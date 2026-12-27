@@ -115,4 +115,4 @@ in `src/test/pictures`. If one fails, the old and new look are side by side in
 
 ## License
 
-[Apache License 2.0](LICENSE)
+All rights reserved. The code is public to read, not to reuse: see [LICENSE](LICENSE).

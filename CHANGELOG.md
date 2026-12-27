@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.9] - 2026-12-27
+### Changed
+- **License:** All rights reserved instead of Apache 2.0. The code stays public to read, but may not be reused without permission. Versions up to 1.0.8 stay under Apache 2.0.
+
 ## [1.0.8] - 2026-12-27
 ### Changed
 - **Test Tools in Their Own Module:** Chucker and the log of all requests move from `:platform:network` to the new `:platform:devtools`. Before, every debug build had them, also `prodDebug`. Now an app chooses the builds that get them.
