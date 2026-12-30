@@ -39,7 +39,11 @@ kotlinxSerialization = "1.13.0"
 # Tooling / debug
 chucker = "4.4.0"
 coil = "2.7.0"
+desugarJdkLibs = "2.1.5"
+fragment = "1.9.0"
+jsoup = "1.23.2"
 libarchive = "1.1.7"
+readium = "3.4.0"
 timber = "5.0.1"
 
 # Testing
@@ -131,6 +135,12 @@ kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 coil = { module = "io.coil-kt:coil", version.ref = "coil" }
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 libarchive = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchive" }
+androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragment" }
+android-desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+readium-navigator = { module = "org.readium.kotlin-toolkit:readium-navigator", version.ref = "readium" }
+readium-shared = { module = "org.readium.kotlin-toolkit:readium-shared", version.ref = "readium" }
+readium-streamer = { module = "org.readium.kotlin-toolkit:readium-streamer", version.ref = "readium" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 chucker = { module = "com.github.chuckerteam.chucker:library", version.ref = "chucker" }
 
@@ -170,6 +180,7 @@ pek-android-application-compose = { id = "pek.android.application.compose" }
 pek-android-benchmark = { id = "pek.android.benchmark" }
 pek-android-library = { id = "pek.android.library" }
 pek-android-library-compose = { id = "pek.android.library.compose" }
+pek-android-desugaring = { id = "pek.android.desugaring" }
 pek-android-feature = { id = "pek.android.feature" }
 pek-android-hilt = { id = "pek.android.hilt" }
 pek-android-room = { id = "pek.android.room" }
