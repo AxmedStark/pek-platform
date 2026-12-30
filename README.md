@@ -8,6 +8,7 @@ may know what a single app is about.
 | Folder | What it holds |
 |---|---|
 | `modules/common` | `PekResult`, `DataError` and the online check. Plain Kotlin |
+| `modules/files` | Reads zips that anybody could have made, sorts file names as a person does, and says why a file cannot be opened. Plain Kotlin |
 | `modules/network` | The HTTP client with cache, time limit and retry, and the translation of exceptions into `DataError` |
 | `modules/devtools` | Chucker and the log of every request. Only for a build for development |
 | `modules/ui` | The theme, buttons, cards, loading and error views, and more, with picture tests |

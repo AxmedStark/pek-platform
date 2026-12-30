@@ -2,6 +2,7 @@
 // a new shared module is added here once.
 include(":platform:common")
 include(":platform:devtools")
+include(":platform:files")
 include(":platform:network")
 include(":platform:testing")
 include(":platform:ui")

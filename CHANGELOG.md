@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.10] - 2026-12-31
+### Added
+- **Files of the User:** The new module `:platform:files` reads zips without trusting them, sorts names so that 10 comes after 9, and turns each problem into a `DataError.File`. It comes from PekComics, and PekBooks needs the same for EPUB books. File names in every alphabet are read right.
+- **Zips for Tests:** `:platform:testing` makes zips, also broken ones.
+
 ## [1.0.9] - 2026-12-27
 ### Changed
 - **License:** All rights reserved instead of Apache 2.0. The code stays public to read, but may not be reused without permission. Versions up to 1.0.8 stay under Apache 2.0.
