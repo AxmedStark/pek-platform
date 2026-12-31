@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.13] - 2026-12-31
+### Added
+- **Sign-in with Google:** The new module `:platform:auth` lets the user choose a Google account, signs them in through Firebase, and confirms and deletes the account. It comes from PekSeries, and PekComics needs the same to follow a series. An app that wants to count sign-ins does it itself.
+
 ## [1.0.10] - 2026-12-31
 ### Added
 - **Files of the User:** The new module `:platform:files` reads zips without trusting them, sorts names so that 10 comes after 9, and turns each problem into a `DataError.File`. It comes from PekComics, and PekBooks needs the same for EPUB books. File names in every alphabet are read right.
