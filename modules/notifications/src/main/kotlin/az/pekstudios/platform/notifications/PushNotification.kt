@@ -11,12 +11,7 @@ import androidx.annotation.StringRes
  * @param key a newer notification with the same key replaces the older one, for example the id of the
  * series. Without a key, each one stays.
  */
-data class PushNotification(
-    val title: String,
-    val body: String,
-    val link: String? = null,
-    val key: String? = null,
-)
+data class PushNotification(val title: String, val body: String, val link: String? = null, val key: String? = null)
 
 /** How the notifications of the app look. Every app provides one. */
 data class NotificationLook(

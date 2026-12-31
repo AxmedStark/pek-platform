@@ -1,7 +1,7 @@
 package az.pekstudios.platform.testing
 
-import az.pekstudios.platform.common.TopicSynchronizer
 import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.TopicSynchronizer
 
 class FakeTopicSynchronizer : TopicSynchronizer {
 
