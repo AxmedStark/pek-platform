@@ -11,6 +11,8 @@ may know what a single app is about.
 | `modules/auth` | Signs the user in with Google through Firebase, confirms and deletes the account. Without it, an app has no accounts |
 | `modules/files` | Reads zips that anybody could have made, sorts file names as a person does, and says why a file cannot be opened. Plain Kotlin |
 | `modules/network` | The HTTP client with cache, time limit and retry, and the translation of exceptions into `DataError` |
+| `modules/notifications` | Shows the pushes of Firebase, and keeps the phone subscribed to the topics of what the user follows |
+| `modules/other-apps` | Copies a file that another app gives, and asks for its name. The other app may crash, lie or never stop sending |
 | `modules/devtools` | Chucker and the log of every request. Only for a build for development |
 | `modules/ui` | The theme, buttons, cards, loading and error views, and more, with picture tests |
 | `modules/testing` | The test libraries and small test tools |
@@ -73,6 +75,16 @@ and says with Hilt under which id Google knows it:
 @GoogleClientId
 fun provideGoogleClientId(@ApplicationContext context: Context): String =
     context.getString(R.string.default_web_client_id)
+```
+
+An app with notifications adds `projects.platform.notifications`. It provides with
+Hilt a `PushReader`, a `NotificationLook` and a `TopicSynchronizer`. Its Application
+calls `TopicSyncScheduler.start()` and gives WorkManager the `TopicWorkerFactory`.
+Without that WorkManager crashes, because the module turns its own start off:
+
+```kotlin
+override val workManagerConfiguration: Configuration
+    get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
 ```
 
 On GitHub, check the app out with `submodules: true`, then use

@@ -6,6 +6,7 @@ include(":platform:devtools")
 include(":platform:files")
 include(":platform:network")
 include(":platform:notifications")
+include(":platform:other-apps")
 include(":platform:testing")
 include(":platform:ui")
 
