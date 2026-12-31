@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.12] - 2026-12-31
+### Added
+- **Files of Other Apps:** The new module `:platform:other-apps` copies a file that another app gives and asks for its name. It comes from PekComics, and PekBooks needs the same. A file that never ends is cut off, and a crash of the other app does not reach ours.
+
 ## [1.0.11] - 2026-12-31
 ### Added
 - **Readium:** The list of libraries has `readium`, which shows EPUB books, and `jsoup`, which cleans their pages. PekBooks needs both.
