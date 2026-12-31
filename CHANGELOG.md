@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.14] - 2026-12-31
+### Added
+- **Notifications:** The new module `:platform:notifications` shows the pushes of Firebase and opens the right screen after a tap. It keeps the phone subscribed to what the user follows, and tries again until that works. It comes from PekSeries, and PekComics needs the same for new issues.
+- **Accounts for Tests:** `:platform:testing` has a `FakeAuthRepository` and a `FakeTopicSynchronizer`.
+
 ## [1.0.13] - 2026-12-31
 ### Added
 - **Sign-in with Google:** The new module `:platform:auth` lets the user choose a Google account, signs them in through Firebase, and confirms and deletes the account. It comes from PekSeries, and PekComics needs the same to follow a series. An app that wants to count sign-ins does it itself.
