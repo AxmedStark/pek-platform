@@ -1,5 +1,6 @@
 // The shared modules. Every app applies this file in its settings.gradle.kts, so
 // a new shared module is added here once.
+include(":platform:auth")
 include(":platform:common")
 include(":platform:devtools")
 include(":platform:files")

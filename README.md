@@ -8,6 +8,7 @@ may know what a single app is about.
 | Folder | What it holds |
 |---|---|
 | `modules/common` | `PekResult`, `DataError` and the online check. Plain Kotlin |
+| `modules/auth` | Signs the user in with Google through Firebase, confirms and deletes the account. Without it, an app has no accounts |
 | `modules/files` | Reads zips that anybody could have made, sorts file names as a person does, and says why a file cannot be opened. Plain Kotlin |
 | `modules/network` | The HTTP client with cache, time limit and retry, and the translation of exceptions into `DataError` |
 | `modules/other-apps` | Copies a file that another app gives, and asks for its name. The other app may crash, lie or never stop sending |
@@ -63,6 +64,16 @@ gets them, and it needs nothing else:
 
 ```kotlin
 "devDebugImplementation"(projects.platform.devtools)
+```
+
+An app with accounts adds `projects.platform.auth`. It needs a Firebase project,
+and says with Hilt under which id Google knows it:
+
+```kotlin
+@Provides
+@GoogleClientId
+fun provideGoogleClientId(@ApplicationContext context: Context): String =
+    context.getString(R.string.default_web_client_id)
 ```
 
 On GitHub, check the app out with `submodules: true`, then use
