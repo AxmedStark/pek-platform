@@ -44,6 +44,10 @@ gradlePlugin {
             id = "pek.android.library.compose"
             implementationClass = "AndroidLibraryComposeConventionPlugin"
         }
+        register("androidDesugaring") {
+            id = "pek.android.desugaring"
+            implementationClass = "AndroidDesugaringConventionPlugin"
+        }
         register("androidFeature") {
             id = "pek.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"

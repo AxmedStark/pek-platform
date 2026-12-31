@@ -10,6 +10,15 @@ the first number changes when an app has to change its code.
 ### Added
 - **Sign-in with Google:** The new module `:platform:auth` lets the user choose a Google account, signs them in through Firebase, and confirms and deletes the account. It comes from PekSeries, and PekComics needs the same to follow a series. An app that wants to count sign-ins does it itself.
 
+## [1.0.12] - 2026-12-31
+### Added
+- **Files of Other Apps:** The new module `:platform:other-apps` copies a file that another app gives and asks for its name. It comes from PekComics, and PekBooks needs the same. A file that never ends is cut off, and a crash of the other app does not reach ours.
+
+## [1.0.11] - 2026-12-31
+### Added
+- **Readium:** The list of libraries has `readium`, which shows EPUB books, and `jsoup`, which cleans their pages. PekBooks needs both.
+- **Newer Java on Old Android:** The Gradle plugin `pek.android.desugaring` turns it on for one module. Readium asks for it.
+
 ## [1.0.10] - 2026-12-31
 ### Added
 - **Files of the User:** The new module `:platform:files` reads zips without trusting them, sorts names so that 10 comes after 9, and turns each problem into a `DataError.File`. It comes from PekComics, and PekBooks needs the same for EPUB books. File names in every alphabet are read right.
