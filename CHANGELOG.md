@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.17] - 2027-01-01
+### Added
+- **Pages to Zoom:** `:platform:ui` has the zoom of the PekComics reader. Two fingers or a double tap zoom in, and at the edge of the page a swipe turns to the next one. `HideSystemBars` hides the clock and the buttons of the phone while the user reads. PekBooks needs both for PDF files.
+
 ## [1.0.16] - 2027-01-01
 ### Added
 - **PDF Files:** The new module `:platform:pdf` draws the pages of a PDF. It comes from PekComics, and PekBooks needs the same. Android's code for PDF files runs in a process without any rights, so a harmful file cannot reach the app. The app can use the same kind of process for other files, as PekComics does for RAR.
