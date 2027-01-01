@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.15] - 2027-01-01
+### Added
+- **Folder of the User:** `ChosenFolder` in `:platform:other-apps` keeps the one folder that the user chose and lists the files in it, also in the folders inside. It comes from PekComics, and PekBooks needs the same. A broken folder inside does not hide the others. A file that is in two folders is listed once.
+
 ## [1.0.14] - 2026-12-31
 ### Added
 - **Notifications:** The new module `:platform:notifications` shows the pushes of Firebase and opens the right screen after a tap. It keeps the phone subscribed to what the user follows, and tries again until that works. It comes from PekSeries, and PekComics needs the same for new issues.
