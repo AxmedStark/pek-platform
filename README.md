@@ -15,7 +15,7 @@ may know what a single app is about.
 | `modules/other-apps` | Copies a file that another app gives, and asks for its name. Lists the files in a folder that the user chose. The other app may crash, lie or never stop sending |
 | `modules/pdf` | Draws the pages of a PDF in a process without any rights, because anybody could have made the file. Other kinds of files can use the same kind of process |
 | `modules/devtools` | Chucker and the log of every request. Only for a build for development |
-| `modules/ui` | The theme, buttons, cards, loading and error views, and more, with picture tests |
+| `modules/ui` | The theme, buttons, cards, loading and error views, a page to zoom, and more, with picture tests |
 | `modules/testing` | The test libraries and small test tools |
 | `build-logic` | The Gradle plugins `pek.*`, which hold everything the module build files have in common |
 | `gradle/libs.versions.toml` | The one list of library versions |
