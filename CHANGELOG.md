@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 the first number changes when an app has to change its code.
 
+## [1.0.16] - 2027-01-01
+### Added
+- **PDF Files:** The new module `:platform:pdf` draws the pages of a PDF. It comes from PekComics, and PekBooks needs the same. Android's code for PDF files runs in a process without any rights, so a harmful file cannot reach the app. The app can use the same kind of process for other files, as PekComics does for RAR.
+
 ## [1.0.15] - 2027-01-01
 ### Added
 - **Folder of the User:** `ChosenFolder` in `:platform:other-apps` keeps the one folder that the user chose and lists the files in it, also in the folders inside. It comes from PekComics, and PekBooks needs the same. A broken folder inside does not hide the others. A file that is in two folders is listed once.

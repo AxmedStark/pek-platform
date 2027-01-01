@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- A process without any permissions, because PDF files are read by code written in C++. -->
+        <service
+            android:name=".PdfService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":pdf" />
+    </application>
+
+</manifest>

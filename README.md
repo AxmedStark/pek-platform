@@ -13,6 +13,7 @@ may know what a single app is about.
 | `modules/network` | The HTTP client with cache, time limit and retry, and the translation of exceptions into `DataError` |
 | `modules/notifications` | Shows the pushes of Firebase, and keeps the phone subscribed to the topics of what the user follows |
 | `modules/other-apps` | Copies a file that another app gives, and asks for its name. Lists the files in a folder that the user chose. The other app may crash, lie or never stop sending |
+| `modules/pdf` | Draws the pages of a PDF in a process without any rights, because anybody could have made the file. Other kinds of files can use the same kind of process |
 | `modules/devtools` | Chucker and the log of every request. Only for a build for development |
 | `modules/ui` | The theme, buttons, cards, loading and error views, and more, with picture tests |
 | `modules/testing` | The test libraries and small test tools |
@@ -87,6 +88,10 @@ override val workManagerConfiguration: Configuration
     get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
 ```
 
+With `projects.platform.pdf` the Application of an app also starts in a process
+without internet, permissions or the app's files. What it does at the start must
+not need any of them.
+
 On GitHub, check the app out with `submodules: true`, then use
 `./pek-platform/.github/actions/setup-build`. An app with Firebase also keeps a
 placeholder config at `.github/ci/firebase-placeholder.json`.
@@ -131,6 +136,7 @@ They need JDK 17 and the Android SDK, but no app and no keys.
 ./gradlew spotlessApply                       # format the code, rules in .editorconfig
 ./gradlew :koverLogCoverage                   # test coverage
 ./gradlew :platform:ui:recordRoborazziDebug   # save new pictures of the shared parts
+./gradlew :platform:pdf:connectedDebugAndroidTest  # real PDF files, needs an emulator or a phone
 ```
 
 The tests of `modules/ui` draw the shared parts and compare them with the pictures
