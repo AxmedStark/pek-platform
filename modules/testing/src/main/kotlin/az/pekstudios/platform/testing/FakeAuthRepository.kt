@@ -2,6 +2,7 @@ package az.pekstudios.platform.testing
 
 import az.pekstudios.platform.common.AuthRepository
 import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.UserAccount
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -12,6 +13,10 @@ class FakeAuthRepository : AuthRepository {
     private val user = MutableStateFlow<String?>(null)
     override val userId: Flow<String?> = user
     override val isSignedIn: Flow<Boolean> = user.map { it != null }.distinctUntilChanged()
+
+    /** What [account] says while somebody is signed in. */
+    var signedInAccount = UserAccount("Test User", "test@example.com")
+    override val account: Flow<UserAccount?> = user.map { id -> signedInAccount.takeIf { id != null } }
 
     override fun userIdNow(): String? = user.value
 

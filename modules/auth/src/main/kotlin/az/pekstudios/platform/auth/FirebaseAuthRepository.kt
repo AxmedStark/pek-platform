@@ -2,6 +2,7 @@ package az.pekstudios.platform.auth
 
 import az.pekstudios.platform.common.AuthRepository
 import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.UserAccount
 import az.pekstudios.platform.network.DifferentAccountException
 import az.pekstudios.platform.network.NotSignedInException
 import az.pekstudios.platform.network.runCatchingData
@@ -22,11 +23,17 @@ import javax.inject.Singleton
 @Singleton
 internal class FirebaseAuthRepository @Inject constructor(private val auth: FirebaseAuth) : AuthRepository {
 
-    override val userId: Flow<String?> = callbackFlow {
-        val listener = FirebaseAuth.AuthStateListener { trySend(it.currentUser?.uid) }
-        auth.addAuthStateListener(listener)
-        awaitClose { auth.removeAuthStateListener(listener) }
-    }.distinctUntilChanged()
+    override val userId: Flow<String?> = ofCurrentUser { it?.uid }
+
+    override val account: Flow<UserAccount?> = ofCurrentUser { user ->
+        user?.let {
+            UserAccount(
+                name = it.displayName?.ifBlank { null },
+                email = it.email?.ifBlank { null },
+                photoUrl = it.photoUrl?.toString(),
+            )
+        }
+    }
 
     override fun userIdNow(): String? = auth.currentUser?.uid
 
@@ -55,6 +62,13 @@ internal class FirebaseAuthRepository @Inject constructor(private val auth: Fire
     override suspend fun deleteAccount(): PekResult<Unit> = runCatchingData("deleteAccount") {
         currentUserOrThrow().delete().await()
     }
+
+    private fun <T> ofCurrentUser(transform: (FirebaseUser?) -> T): Flow<T> = callbackFlow {
+        // Read here, because Firebase changes the user in place.
+        val listener = FirebaseAuth.AuthStateListener { trySend(transform(it.currentUser)) }
+        auth.addAuthStateListener(listener)
+        awaitClose { auth.removeAuthStateListener(listener) }
+    }.distinctUntilChanged()
 
     /** The token is three parts with dots between them; the middle one says whose it is. */
     private fun googleIdOf(idToken: String): String {
