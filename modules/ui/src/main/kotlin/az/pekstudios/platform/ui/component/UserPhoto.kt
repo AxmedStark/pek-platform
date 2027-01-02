@@ -22,16 +22,22 @@ import coil.compose.AsyncImage
 
 /**
  * The signed-in person's round photo, or a figure if there is none.
- * [contentDescription] says what a tap does.
+ * [contentDescription] says what a tap does, or what it is if [onClick] is null.
  */
 @Composable
-fun UserPhoto(url: String?, size: Dp, contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun UserPhoto(
+    url: String?,
+    size: Dp,
+    contentDescription: String,
+    onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     Box(
         modifier = modifier
             .size(size)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceVariant)
-            .clickable(onClick = onClick),
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         if (url != null) {

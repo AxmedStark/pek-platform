@@ -1,8 +1,10 @@
 package az.pekstudios.platform.auth
 
+import android.net.Uri
 import app.cash.turbine.test
 import az.pekstudios.platform.common.DataError
 import az.pekstudios.platform.common.PekResult
+import az.pekstudios.platform.common.UserAccount
 import com.google.android.gms.tasks.Tasks
 import com.google.common.truth.Truth.assertThat
 import com.google.firebase.auth.FirebaseAuth
@@ -160,6 +162,43 @@ class FirebaseAuthRepositoryTest {
 
             assertThat(awaitItem()).isNull()
             assertThat(repository.userIdNow()).isNull()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `the name, email and photo are those of the signed-in user`() = runTest {
+        val listener = slot<FirebaseAuth.AuthStateListener>()
+        every { auth.addAuthStateListener(capture(listener)) } answers { listener.captured.onAuthStateChanged(auth) }
+        justRun { auth.removeAuthStateListener(any()) }
+        every { user.displayName } returns "Test User"
+        every { user.email } returns "test@example.com"
+        every { user.photoUrl } returns Uri.parse("https://example.com/photo.jpg")
+
+        repository.account.test {
+            assertThat(awaitItem())
+                .isEqualTo(UserAccount("Test User", "test@example.com", "https://example.com/photo.jpg"))
+
+            every { auth.currentUser } returns null
+            listener.captured.onAuthStateChanged(auth)
+
+            assertThat(awaitItem()).isNull()
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    /** An empty name would leave a hole on the screen. */
+    @Test
+    fun `what Google does not say about the user is missing`() = runTest {
+        val listener = slot<FirebaseAuth.AuthStateListener>()
+        every { auth.addAuthStateListener(capture(listener)) } answers { listener.captured.onAuthStateChanged(auth) }
+        justRun { auth.removeAuthStateListener(any()) }
+        every { user.displayName } returns ""
+        every { user.email } returns null
+        every { user.photoUrl } returns null
+
+        repository.account.test {
+            assertThat(awaitItem()).isEqualTo(UserAccount())
             cancelAndIgnoreRemainingEvents()
         }
     }

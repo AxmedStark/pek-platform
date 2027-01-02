@@ -13,7 +13,10 @@ interface AuthRepository {
     /** The id of the signed-in user, `null` if nobody is signed in. Another account has another id. */
     val userId: Flow<String?>
 
-    /** The same for code that cannot wait. */
+    /** Who is signed in, to show it to them. `null` if nobody is. */
+    val account: Flow<UserAccount?>
+
+    /** The [userId] for code that cannot wait. */
     fun userIdNow(): String?
 
     /**
